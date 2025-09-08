@@ -4,4 +4,5 @@ export const apiEndpoints = {
   deleteTodo: '/todos/:id',
   updateTodo: '/todos/:id',
   getFilterTodo: '/todos/scroll',
+  moreTodos: '/todos/scroll',
 };
