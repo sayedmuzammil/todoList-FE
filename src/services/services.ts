@@ -105,20 +105,6 @@ const postTodos = async (todoData: any) => {
   }
 };
 
-const getMoreTodos = async (page: number) => {
-  try {
-    const response = await api.get(
-      `${apiEndpoints.moreTodos}?nextCursor=0&limit=10&order=asc`
-    );
-
-    const { data } = response;
-
-    return data;
-  } catch (error) {
-    console.error('Failed to fetch completed todos:', error);
-  }
-};
-
 const listServices = {
   getTodos,
   updateTodo,
@@ -127,7 +113,6 @@ const listServices = {
   getTodosUpcoming,
   getCompletedTodos,
   postTodos,
-  getMoreTodos,
 };
 
 export default listServices;

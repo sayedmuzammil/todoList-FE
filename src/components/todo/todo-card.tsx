@@ -8,12 +8,13 @@ import listServices from '@/services/services';
 import UpdateTodo from './todo-update';
 import { toast } from 'sonner';
 
-const TodoCard: React.FC<TodosProps> = ({
+const TodoCard: React.FC<TodosProps & { onRefresh?: () => void }> = ({
   id,
   title,
   completed,
   priority,
   date,
+  onRefresh,
 }) => {
   const [isComplete, setIsComplete] = useState(completed);
   const [moreClick, setMoreClick] = useState(false);
@@ -22,7 +23,7 @@ const TodoCard: React.FC<TodosProps> = ({
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const { isDarkMode } = useTheme();
+  const {} = useTheme();
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -78,14 +79,23 @@ const TodoCard: React.FC<TodosProps> = ({
   };
 
   const handleDelete = async () => {
-    if (isDeleting) return; // Prevent multiple delete attempts
+    if (isDeleting) return;
 
     try {
       setIsDeleting(true);
-      setMoreClick(false); // Close menu immediately
+      setMoreClick(false);
 
       await listServices.deleteTodo(id);
-      toast.success(`Todo "${title}" deleted successfully!`);
+      toast.success(`Todo "${title}" deleted successfully!`, {
+        style: {
+          background: '#065f46',
+          color: '#ffffff',
+        },
+      });
+
+      if (onRefresh) {
+        onRefresh();
+      }
     } catch (error) {
       console.error('Error deleting todo:', error);
       toast.error(`Failed to delete todo "${title}". Please try again.`);
@@ -227,6 +237,7 @@ const TodoCard: React.FC<TodosProps> = ({
           open={isEditDialogOpen}
           onOpenChange={setIsEditDialogOpen}
           todo={{ id, title, completed, priority, date }}
+          onSuccess={onRefresh}
         />
       )}
     </div>

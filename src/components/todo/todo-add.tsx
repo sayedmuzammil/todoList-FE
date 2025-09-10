@@ -13,9 +13,15 @@ interface AddTodoProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   todo: TodosProps;
+  onSuccess?: () => void;
 }
 
-const AddTodo: React.FC<AddTodoProps> = ({ open, onOpenChange, todo }) => {
+const AddTodo: React.FC<AddTodoProps> = ({
+  open,
+  onOpenChange,
+  todo,
+  onSuccess,
+}) => {
   const [date, setDate] = useState<Date>(new Date(todo.date));
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
   const [title, setTitle] = useState<string>(todo.title);
@@ -44,20 +50,34 @@ const AddTodo: React.FC<AddTodoProps> = ({ open, onOpenChange, todo }) => {
     }
     setIsLoading(true);
     try {
-      await listServices.postTodos({
-        title,
+      const newTodoData = {
+        title: title.trim(),
         completed: todo.completed,
         priority,
-        date,
-      });
+        date: date.toISOString(),
+      };
 
-      toast.success(`Todo "${title}" created successfully!`, {
+      const response = await listServices.postTodos(newTodoData);
+
+      const newTodo: TodosProps = {
+        id: response?.id || `temp-${Date.now()}`,
+        title: newTodoData.title,
+        completed: newTodoData.completed,
+        priority: newTodoData.priority,
+        date: newTodoData.date,
+      };
+
+      toast.success(`Task "${title}" added`, {
         style: {
-          background: '065f46#',
-          color: '#ecfdf5',
-          borderColor: '#059669',
+          background: '#065f46',
+          color: '#ffffff',
         },
       });
+
+      if (onSuccess) {
+        onSuccess();
+      }
+
       onOpenChange(false);
     } catch (error) {
       console.error('Error add todo:', error);

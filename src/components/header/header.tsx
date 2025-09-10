@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Switch } from '../ui/switch';
 import { useTheme } from '../../context/theme-context';
 

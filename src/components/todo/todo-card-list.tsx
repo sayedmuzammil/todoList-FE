@@ -9,6 +9,7 @@ interface TodoCardListProps {
   isLoading?: boolean;
   error?: string | null;
   emptyMessage?: string;
+  onRefresh?: () => void;
 }
 
 const TodoCardList: React.FC<TodoCardListProps> = ({
@@ -17,6 +18,7 @@ const TodoCardList: React.FC<TodoCardListProps> = ({
   isLoading = false,
   error = null,
   emptyMessage = 'No todos available',
+  onRefresh,
 }) => {
   const [todos, setTodos] = useState<TodosProps[]>([]);
 
@@ -85,6 +87,7 @@ const TodoCardList: React.FC<TodoCardListProps> = ({
             completed={todo.completed}
             priority={todo.priority}
             date={todo.date}
+            onRefresh={onRefresh}
           />
         ))}
       </div>

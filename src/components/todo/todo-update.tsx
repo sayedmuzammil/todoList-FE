@@ -19,12 +19,14 @@ interface UpdateTodoProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   todo: TodosProps;
+  onSuccess?: () => void;
 }
 
 const UpdateTodo: React.FC<UpdateTodoProps> = ({
   open,
   onOpenChange,
   todo,
+  onSuccess,
 }) => {
   const [date, setDate] = useState<Date>(new Date(todo.date));
   const [isCalendarOpen, setIsCalendarOpen] = useState(false);
@@ -51,14 +53,23 @@ const UpdateTodo: React.FC<UpdateTodoProps> = ({
     setIsLoading(true);
     try {
       await listServices.updateTodo(todo.id, {
-        title,
+        title: title.trim(),
         completed: todo.completed,
         priority,
         date,
       });
 
-      toast.success(`Todo "${title}" updated successfully!`);
+      toast.success(`Task "${title}" updated`, {
+        style: {
+          background: '#065f46',
+          color: '#ffffff',
+        },
+      });
       onOpenChange(false);
+
+      if (onSuccess) {
+        onSuccess();
+      }
     } catch (error) {
       console.error('Error updating todo:', error);
       toast.error('Failed to update todo. Please try again.');
@@ -143,7 +154,6 @@ const UpdateTodo: React.FC<UpdateTodoProps> = ({
                       setIsCalendarOpen(false);
                     }
                   }}
-                  initialFocus
                 />
               </PopoverContent>
             </Popover>

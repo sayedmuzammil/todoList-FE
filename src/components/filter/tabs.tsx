@@ -11,7 +11,7 @@ import AddTodo from '../todo/todo-add';
 
 type PriorityLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 
-const FilterTabs = () => {
+const FilterTabs: React.FC = () => {
   const [activeTab, setActiveTab] = useState<string>('today');
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [priorityFilter, setPriorityFilter] = useState<PriorityLevel>('LOW');
@@ -107,6 +107,16 @@ const FilterTabs = () => {
     }
   };
 
+  const refreshCurrentTab = () => {
+    if (activeTab === 'today') {
+      loadTodayTodos();
+    } else if (activeTab === 'upcoming') {
+      loadUpcomingTodos();
+    } else if (activeTab === 'completed') {
+      loadCompletedTodos();
+    }
+  };
+
   useEffect(() => {
     if (activeTab === 'completed') {
       loadCompletedTodos();
@@ -157,6 +167,7 @@ const FilterTabs = () => {
           <TodoCardList
             todos={filterTodos(todayTodos, searchTerm, priorityFilter)}
             emptyMessage="Nothing to do yet!"
+            onRefresh={refreshCurrentTab}
           />
           <Button
             className="w-[300px] h-12 mt-5"
@@ -168,6 +179,7 @@ const FilterTabs = () => {
             open={isAddTodoOpen}
             onOpenChange={setIsAddTodoOpen}
             todo={defaultTodo}
+            onSuccess={refreshCurrentTab}
           />
         </TabsContent>
 
@@ -189,6 +201,7 @@ const FilterTabs = () => {
           <TodoCardList
             todos={filterTodos(upcomingTodos, searchTerm, priorityFilter)}
             emptyMessage="No upcoming todos"
+            onRefresh={refreshCurrentTab}
           />
         </TabsContent>
 
@@ -207,6 +220,7 @@ const FilterTabs = () => {
           <TodoCardList
             todos={filterTodos(completedTodos, searchTerm, priorityFilter)}
             emptyMessage="No completed todos"
+            onRefresh={refreshCurrentTab}
           />
         </TabsContent>
       </Tabs>
