@@ -9,12 +9,26 @@ import Priority from './filter';
 import { Button } from '../ui/button';
 import AddTodo from '../todo/todo-add';
 
+import { useDispatch, useSelector } from 'react-redux';
+import type { RootState } from '@/redux/store';
+import {
+  setActiveTab,
+  setSearchTerm,
+  setPriorityFilter,
+} from '@/redux/filterSlice';
+
 type PriorityLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 
 const FilterTabs: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<string>('today');
-  const [searchTerm, setSearchTerm] = useState<string>('');
-  const [priorityFilter, setPriorityFilter] = useState<PriorityLevel>('LOW');
+  // const [activeTab, setActiveTab] = useState<string>('today');
+  // const [searchTerm, setSearchTerm] = useState<string>('');
+  // const [priorityFilter, setPriorityFilter] = useState<PriorityLevel>('LOW');
+
+  const dispatch = useDispatch();
+  const { activeTab, searchTerm, priorityFilter } = useSelector(
+    (state: RootState) => state.filter
+  );
+
   const [completedTodos, setCompletedTodos] = useState<TodosProps[]>([]);
   const [upcomingTodos, setUpcomingTodos] = useState<TodosProps[]>([]);
   const [todayTodos, setTodayTodos] = useState<TodosProps[]>([]);
@@ -131,13 +145,23 @@ const FilterTabs: React.FC = () => {
     <div className="w-full flex flex-col mt-5 gap-5">
       <div className="w-full flex flex-row gap-3">
         <div className="flex-1">
-          <Search value={searchTerm} onChange={setSearchTerm} />
+          <Search
+            value={searchTerm}
+            onChange={(value) => dispatch(setSearchTerm(value))}
+          />
         </div>
-        <Priority value={priorityFilter} onChange={setPriorityFilter} />
+        <Priority
+          value={priorityFilter}
+          onChange={(value: PriorityLevel) =>
+            dispatch(setPriorityFilter(value))
+          }
+        />
       </div>
       <Tabs
         defaultValue={activeTab}
-        onValueChange={setActiveTab}
+        onValueChange={(value) => {
+          dispatch(setActiveTab(value as 'today' | 'upcoming' | 'completed'));
+        }}
         className="w-full "
       >
         <TabsList className="grid w-full grid-cols-3 p-2 h-auto">

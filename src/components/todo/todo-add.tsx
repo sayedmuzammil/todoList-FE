@@ -67,7 +67,7 @@ const AddTodo: React.FC<AddTodoProps> = ({
         date: newTodoData.date,
       };
 
-      toast.success(`Task "${title}" added`, {
+      toast.success(`Task "${newTodo.title}" added`, {
         style: {
           background: '#065f46',
           color: '#ffffff',

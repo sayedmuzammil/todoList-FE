@@ -5,7 +5,7 @@ type PriorityLevel = 'LOW' | 'MEDIUM' | 'HIGH';
 
 interface PriorityProps {
   value: PriorityLevel;
-  onChange: Dispatch<SetStateAction<PriorityLevel>>;
+  onChange: (newPriority: PriorityLevel) => void;
 }
 
 const Priority: React.FC<PriorityProps> = ({ value, onChange }) => {

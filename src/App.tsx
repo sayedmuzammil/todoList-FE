@@ -1,16 +1,13 @@
 import './App.css';
 
 import { ThemeProvider } from './context/theme-context';
-import Header from './components/header/header';
-import FilterTabs from './components/filter/tabs';
-import { Toaster } from './components/ui/sonner';
+
+import Home from './pages/home';
 
 function App() {
   return (
     <ThemeProvider>
-      <Header />
-      <FilterTabs />
-      <Toaster />
+      <Home />
     </ThemeProvider>
   );
 }

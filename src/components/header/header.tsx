@@ -1,10 +1,6 @@
 import React from 'react';
-import { Switch } from '../ui/switch';
-import { useTheme } from '../../context/theme-context';
 
 const Header: React.FC = () => {
-  const { isDarkMode, toggleDarkMode } = useTheme();
-  //   const ThemeContext = createContext(null);
   return (
     <div>
       <>
@@ -16,14 +12,6 @@ const Header: React.FC = () => {
             <h2 className="text-gray-600  text-md  ">
               Your productivity starts now.
             </h2>
-          </div>
-          <div className="flex items-end gap-2">
-            <Switch
-              data-slot="switch"
-              checked={isDarkMode}
-              onCheckedChange={toggleDarkMode}
-            />
-            <div>{isDarkMode ? <div> dark</div> : <div> light</div>}</div>
           </div>
         </div>
       </>
