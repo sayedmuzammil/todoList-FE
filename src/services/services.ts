@@ -126,19 +126,22 @@ const getTodosInfiniteScroll = async ({
 }) => {
   try {
     const params = new URLSearchParams();
-    
+
     if (nextCursor) params.append('nextCursor', nextCursor);
     params.append('limit', limit.toString());
-    if (completed !== undefined) params.append('completed', completed.toString());
+    if (completed !== undefined)
+      params.append('completed', completed.toString());
     if (dateGte) params.append('dateGte', dateGte);
     if (dateLte) params.append('dateLte', dateLte);
     if (priority) params.append('priority', priority);
     params.append('sort', sort);
     params.append('order', order);
 
-    const response = await api.get(`${apiEndpoints.moreTodos}?${params.toString()}`);
+    const response = await api.get(
+      `${apiEndpoints.moreTodos}?${params.toString()}`
+    );
     const { data } = response;
-    
+
     // Ensure response has the expected structure
     return {
       todos: data.todos || [],
@@ -153,6 +156,23 @@ const getTodosInfiniteScroll = async ({
   }
 };
 
+const loginService = async (email: string, password: string) => {
+  try {
+    const response = await api.post(`${apiEndpoints.login}`, {
+      email,
+      password,
+    });
+    console.log(`${apiEndpoints.login}`);
+
+    console.log('✅ Successfully login:', response.data);
+
+    return response.data;
+  } catch (error) {
+    console.error('❌ Failed to add todo:', error);
+    throw error;
+  }
+};
+
 const listServices = {
   getTodos,
   updateTodo,
@@ -162,6 +182,7 @@ const listServices = {
   getCompletedTodos,
   postTodos,
   getTodosInfiniteScroll,
+  loginService,
 };
 
 export default listServices;

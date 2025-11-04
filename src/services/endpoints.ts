@@ -5,4 +5,5 @@ export const apiEndpoints = {
   updateTodo: '/todos/:id',
   getFilterTodo: '/todos/scroll',
   moreTodos: '/todos/scroll',
+  login: '/auth/login',
 };
